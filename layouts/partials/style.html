@@ -1,6 +1,6 @@
 <style>
   :root {
-    --width: 720px;
+    --width: 1200px;
     --font-main: Verdana, sans-serif;
     --font-secondary: Verdana, sans-serif;
     --font-scale: 1em;
@@ -21,6 +21,14 @@
       --visited-color: #8b6fcb;
       --blockquote-color: #ccc;
     }
+
+    th, td {
+      border-color: #30363d;
+    }
+
+    th, tr:nth-child(even) {
+      background-color: #161b22;
+    }
   }
 
   body {
@@ -35,6 +43,84 @@
     overflow-wrap: break-word;
     line-height: 1.5;
     color: var(--text-color);
+  }
+
+  header {
+    margin-bottom: 2em;
+    padding-bottom: 1em;
+    border-bottom: 1px solid #e1e4e8;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    header {
+      border-bottom-color: #30363d;
+    }
+  }
+
+  .header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1em;
+  }
+
+  .header-content .title {
+    margin: 0;
+  }
+
+  .header-content .title h2 {
+    margin: 0;
+  }
+
+  .header-content nav {
+    display: flex;
+    gap: 1.5em;
+  }
+
+  .intro {
+    margin: 3em 0 2em 0;
+    padding-bottom: 2em;
+    border-bottom: 1px solid #e1e4e8;
+  }
+
+  .intro h1 {
+    margin: 0 0 0.5em 0;
+    font-size: 2.5em;
+  }
+
+  .intro p {
+    margin: 0;
+    font-size: 1.1em;
+    color: var(--text-color);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .intro {
+      border-bottom-color: #30363d;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .header-content {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  .hero {
+    margin: 3em 0;
+  }
+
+  .hero h1 {
+    margin-bottom: 0.5em;
+  }
+
+  .hero p {
+    color: var(--text-color);
+    font-size: 1.1em;
+    line-height: 1.6;
+    margin: 0.5em 0;
   }
 
   h1,
@@ -83,6 +169,23 @@
 
   table {
     width: 100%;
+    border-collapse: collapse;
+    margin: 1em 0;
+  }
+
+  th, td {
+    border: 1px solid #d0d7de;
+    padding: 8px 12px;
+    text-align: left;
+  }
+
+  th {
+    background-color: #f6f8fa;
+    font-weight: 600;
+  }
+
+  tr:nth-child(even) {
+    background-color: #f6f8fa;
   }
 
   hr {
@@ -110,6 +213,66 @@
   footer {
     padding: 25px 0;
     text-align: center;
+  }
+
+  /* Post layout with TOC */
+  .post-layout {
+    display: flex;
+    gap: 40px;
+    position: relative;
+  }
+
+  .toc {
+    display: none;
+    width: 250px;
+    flex-shrink: 0;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .toc-title {
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: var(--heading-color);
+  }
+
+  .toc ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .toc li {
+    margin: 6px 0;
+  }
+
+  .toc a {
+    color: var(--text-color);
+    text-decoration: none;
+  }
+
+  .toc a:hover {
+    color: var(--link-color);
+  }
+
+  .toc ul ul {
+    margin-left: 12px;
+    font-size: 13px;
+  }
+
+  .post-content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  @media (min-width: 1200px) {
+    .toc {
+      display: block;
+      position: sticky;
+      top: 20px;
+      max-height: calc(100vh - 40px);
+      overflow-y: auto;
+    }
   }
 
   .title:hover {
@@ -148,6 +311,132 @@
 
   ul.blog-posts li a:visited {
     color: var(--visited-color);
+  }
+
+  /* Chroma syntax highlighting - GitHub style */
+  .chroma { background-color:#f6f8fa; border: 1px solid #e1e4e8; border-radius: 6px; padding: 16px; overflow-x: auto; }
+  .chroma .err { color:#f6f8fa;background-color:#82071e }
+  .chroma .lntd { vertical-align:top;padding:0;margin:0;border:0; }
+  .chroma .lntable { border-spacing:0;padding:0;margin:0;border:0; }
+  .chroma .hl { background-color:#e5e5e5 }
+  .chroma .lnt { white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em;color:#7f7f7f }
+  .chroma .ln { white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em;color:#7f7f7f }
+  .chroma .line { display:flex; }
+  .chroma .k { color:#cf222e }
+  .chroma .kc { color:#cf222e }
+  .chroma .kd { color:#cf222e }
+  .chroma .kn { color:#cf222e }
+  .chroma .kp { color:#cf222e }
+  .chroma .kr { color:#cf222e }
+  .chroma .kt { color:#cf222e }
+  .chroma .no { color:#0550ae }
+  .chroma .nd { color:#0550ae }
+  .chroma .ni { color:#6639ba }
+  .chroma .nl { color:#900;font-weight:bold }
+  .chroma .nt { color:#0550ae }
+  .chroma .nb { color:#6639ba }
+  .chroma .bp { color:#6a737d }
+  .chroma .nv { color:#953800 }
+  .chroma .vc { color:#953800 }
+  .chroma .vg { color:#953800 }
+  .chroma .vi { color:#953800 }
+  .chroma .vm { color:#953800 }
+  .chroma .nf { color:#6639ba }
+  .chroma .fm { color:#6639ba }
+  .chroma .s { color:#0a3069 }
+  .chroma .sa { color:#0a3069 }
+  .chroma .sb { color:#0a3069 }
+  .chroma .sc { color:#0a3069 }
+  .chroma .dl { color:#0a3069 }
+  .chroma .sd { color:#0a3069 }
+  .chroma .s2 { color:#0a3069 }
+  .chroma .se { color:#0a3069 }
+  .chroma .sh { color:#0a3069 }
+  .chroma .si { color:#0a3069 }
+  .chroma .sx { color:#0a3069 }
+  .chroma .sr { color:#0a3069 }
+  .chroma .s1 { color:#0a3069 }
+  .chroma .ss { color:#032f62 }
+  .chroma .m { color:#0550ae }
+  .chroma .mb { color:#0550ae }
+  .chroma .mf { color:#0550ae }
+  .chroma .mh { color:#0550ae }
+  .chroma .mi { color:#0550ae }
+  .chroma .il { color:#0550ae }
+  .chroma .mo { color:#0550ae }
+  .chroma .o { color:#0550ae }
+  .chroma .ow { color:#0550ae }
+  .chroma .c { color:#57606a }
+  .chroma .ch { color:#57606a }
+  .chroma .cm { color:#57606a }
+  .chroma .c1 { color:#57606a }
+  .chroma .cs { color:#57606a }
+  .chroma .cp { color:#57606a }
+  .chroma .cpf { color:#57606a }
+  .chroma .gd { color:#82071e;background-color:#ffebe9 }
+  .chroma .gi { color:#116329;background-color:#dafbe1 }
+  .chroma .gl { text-decoration:underline }
+
+  @media (prefers-color-scheme: dark) {
+    .chroma { background-color:#0d1117; border-color: #30363d; }
+    .chroma .err { color:#f0f6fc;background-color:#da3633 }
+    .chroma .hl { background-color:#161b22 }
+    .chroma .lnt { color:#6e7681 }
+    .chroma .ln { color:#6e7681 }
+    .chroma .k { color:#ff7b72 }
+    .chroma .kc { color:#ff7b72 }
+    .chroma .kd { color:#ff7b72 }
+    .chroma .kn { color:#ff7b72 }
+    .chroma .kp { color:#ff7b72 }
+    .chroma .kr { color:#ff7b72 }
+    .chroma .kt { color:#ff7b72 }
+    .chroma .no { color:#79c0ff }
+    .chroma .nd { color:#d2a8ff }
+    .chroma .ni { color:#ffa657 }
+    .chroma .nl { color:#ffa657 }
+    .chroma .nt { color:#7ee787 }
+    .chroma .nb { color:#ffa657 }
+    .chroma .bp { color:#79c0ff }
+    .chroma .nv { color:#ffa657 }
+    .chroma .vc { color:#ffa657 }
+    .chroma .vg { color:#ffa657 }
+    .chroma .vi { color:#ffa657 }
+    .chroma .vm { color:#ffa657 }
+    .chroma .nf { color:#d2a8ff }
+    .chroma .fm { color:#d2a8ff }
+    .chroma .s { color:#a5d6ff }
+    .chroma .sa { color:#a5d6ff }
+    .chroma .sb { color:#a5d6ff }
+    .chroma .sc { color:#a5d6ff }
+    .chroma .dl { color:#a5d6ff }
+    .chroma .sd { color:#a5d6ff }
+    .chroma .s2 { color:#a5d6ff }
+    .chroma .se { color:#a5d6ff }
+    .chroma .sh { color:#a5d6ff }
+    .chroma .si { color:#a5d6ff }
+    .chroma .sx { color:#a5d6ff }
+    .chroma .sr { color:#a5d6ff }
+    .chroma .s1 { color:#a5d6ff }
+    .chroma .ss { color:#a5d6ff }
+    .chroma .m { color:#79c0ff }
+    .chroma .mb { color:#79c0ff }
+    .chroma .mf { color:#79c0ff }
+    .chroma .mh { color:#79c0ff }
+    .chroma .mi { color:#79c0ff }
+    .chroma .il { color:#79c0ff }
+    .chroma .mo { color:#79c0ff }
+    .chroma .o { color:#ff7b72 }
+    .chroma .ow { color:#ff7b72 }
+    .chroma .c { color:#8b949e }
+    .chroma .ch { color:#8b949e }
+    .chroma .cm { color:#8b949e }
+    .chroma .c1 { color:#8b949e }
+    .chroma .cs { color:#8b949e }
+    .chroma .cp { color:#8b949e }
+    .chroma .cpf { color:#8b949e }
+    .chroma .gd { color:#ffa198;background-color:#490202 }
+    .chroma .gi { color:#7ee787;background-color:#04260f }
+    .chroma .gl { text-decoration:underline }
   }
 
 </style>
